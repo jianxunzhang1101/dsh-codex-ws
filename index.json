@@ -9,6 +9,15 @@
       "homepage": "https://github.com/jianxunzhang1101/dsh-codex-ws",
       "versions": [
         {
+          "version": "1.4.1-fork.2",
+          "publishTimestamp": 1795075272,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/jianxunzhang1101/dsh-codex-ws.git",
+            "commit": "5d66871dc5e6ef4e217b06ff3e162cbc6c576280"
+          }
+        },
+        {
           "version": "1.4.1-fork.1",
           "publishTimestamp": 1795060641,
           "source": {
