@@ -1,0 +1,23 @@
+{
+  "format": 1,
+  "title": "公司 dsh 插件",
+  "plugins": [
+    {
+      "name": "dsh-codex-ws",
+      "title": "Codex WS（团队修复版）",
+      "description": "让 dsh 的 GPT 渠道通过 Responses WebSocket 收发图片、保留开发者指令，并支持 Max 推理档位。",
+      "homepage": "https://github.com/jianxunzhang1101/dsh-codex-ws",
+      "versions": [
+        {
+          "version": "1.4.1-fork.1",
+          "publishTimestamp": 1795060641,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/jianxunzhang1101/dsh-codex-ws.git",
+            "commit": "05558f48fc7a668160d94697fce52e4eb5fa3be4"
+          }
+        }
+      ]
+    }
+  ]
+}
