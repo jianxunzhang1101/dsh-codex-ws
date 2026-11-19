@@ -70,6 +70,30 @@ await assert.rejects(toBody(options, { ...services, imageLimits: () => ({ maxReq
 const plain = { messages: [msg('user', t('hello')), { ...msg('tool', t('a'), t('b')), toolCallId: 'c' }] }
 assert.equal(await projectOptions(plain, {}), plain)
 assert.equal((await toBody(plain)).input[1].output, 'ab')
+
+// Native Responses histories store call_id|item_id. Results can arrive out of order.
+const nativeCall = 'call_' + 'a'.repeat(32)
+const nativeId = nativeCall + '|fc_' + '1'.repeat(50)
+assert.equal(nativeId.length, 91)
+const longPrefix = 'call_' + 'x'.repeat(65)
+const ids = [nativeId, nativeCall + '|fc_other', 'call_plain', longPrefix + 'a', longPrefix + 'b', 'v'.repeat(64)]
+const history = [
+  msg('assistant', ...ids.map(id => ({ type: 'tool-call', id, name: 'run', arguments: '{}' }))),
+  ...ids.slice().reverse().map(id => ({ ...msg('tool', t('ok')), toolCallId: id })),
+]
+for (const transport of ['websocket', 'sse']) {
+  const replay = () => buildCreateBody({ verbosity: '' }, { messages: history }, { transport }).body.input
+  const items = replay()
+  const calls = items.slice(0, ids.length).map(item => item.call_id)
+  assert.equal(calls[0], nativeCall)
+  assert.equal(calls[2], 'call_plain')
+  assert.equal(calls[5], ids[5])
+  assert.ok(calls.every(id => id.length > 0 && id.length <= 64))
+  assert.equal(new Set(calls).size, ids.length)
+  assert.deepEqual(items.slice(ids.length).map(item => item.call_id), calls.slice().reverse())
+  assert.deepEqual(replay(), items)
+}
+
 for (const effort of ['low', 'medium', 'high', 'xhigh', 'max']) assert.equal(wireEffort(effort), effort)
 assert.equal(wireEffort('off'), undefined)
 
