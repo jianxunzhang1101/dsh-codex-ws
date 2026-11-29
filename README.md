@@ -2,7 +2,7 @@
 
 让 DSH 里的 **OpenAI 与兼容第三方供应商的 GPT 模型走 Codex 风格的 Responses WebSocket 传输**（即 Codex CLI `supports_websockets = true` 的 "WS 模式"），而不是 SSE 流式。不注册额外模型渠道：按钮在当前所选渠道原地生效，请求默认使用该渠道自己的接口地址和凭据。第三方渠道按 GPT 模型 ID 识别（包括 `openai/gpt-*` 等带命名空间的 ID），同一渠道中的非 GPT 模型不会显示按钮。
 
-本分支基于 [kiritoko1029/dsh-codex-ws v1.4.0](https://github.com/kiritoko1029/dsh-codex-ws/tree/d1d3091d353e74d67317624e2cf7309b3976ae56)。
+本分支基于 [kiritoko1029/dsh-codex-ws v1.5.0](https://github.com/kiritoko1029/dsh-codex-ws/tree/a5e554b6c089d0ef0215571e030000c4f98bff5b)。
 
 ## 它做什么
 
@@ -39,6 +39,14 @@ WS / SSE 按钮旁新增独立 **Fast** 按钮，默认关闭，开启后高亮�
 ![DSH 实际输入框中的 WS/SSE 与 Fast 开关及功能说明](assets/codex-ws-real-ui.png)
 
 图片基于真实 DSH 截图裁剪与放大。WS 连接复用旨在降低首字延迟、减少官方 API 的 503 重连报错；实际效果取决于网络与服务端。Fast 请求优先处理，需服务端支持，可能额外计费。
+
+### v1.5.0 更新说明
+
+- **带图对话**：支持视觉的模型在 WS / auto / SSE + Fast 下直接收到用户上传与工具返回的图片（`input_image`），按所选渠道的尺寸与字节预算准备，保留图文顺序；纯文本模型和已卸载的历史图片仍使用占位文字。
+- **保留 developer 消息**：不再丢弃 `developer` 文本，保持其原本角色与历史位置；工具声明使用当前有效列表。
+- **Max 档位**：选择 Max 时原样发送 `reasoning.effort: "max"`，需服务端支持该档位。
+- **多轮续接更可靠**：部分中转逐项发送 `response.output_item.done` 而最终 `response.completed.output` 为空时，只有在所有输出项都能按索引与 ID 严格配对后才建立续接记录；带图历史的前缀校验改用 SHA-256 摘要，空闲连接不再持有整张图片的 base64。
+- 离线回归覆盖混合图文、工具返回图片、附件读取失败、历史图片卸载、Max 透传与多轮续接。
 
 ### v1.4.0 更新说明
 
