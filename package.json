@@ -4,7 +4,7 @@
   "description": "GPT models on OpenAI and compatible third-party providers over the Codex-style Responses WebSocket transport, with in-composer WS/SSE and Fast toggles using the selected provider's endpoint and credentials.",
   "publishConfig": { "access": "public", "registry": "https://registry.npmjs.org/" },
   "scripts": {
-    "test": "node test/config.mjs && node test/client.mjs && node test/providers.mjs && node test/fast.mjs && node test/projection.mjs && node test/continuation.mjs && DSH_HOME=$(mktemp -d) node test/intercept.mjs"
+    "test": "node test/config.mjs && node test/client.mjs && node test/providers.mjs && node test/fast.mjs && node test/projection.mjs && node test/continuation.mjs && node test/usage.mjs && DSH_HOME=$(mktemp -d) node test/intercept.mjs"
   },
   "repository": { "type": "git", "url": "https://github.com/jianxunzhang1101/dsh-codex-ws.git" },
   "homepage": "https://github.com/jianxunzhang1101/dsh-codex-ws#readme",

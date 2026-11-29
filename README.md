@@ -91,4 +91,5 @@ WS / SSE 按钮旁新增独立 **Fast** 按钮，默认关闭，开启后高亮�
 - 历史压缩、编辑、分支、模型或提示/工具配置变化、连接丢失时自动使用全量。明确收到上一响应不存在错误、且还没有输出时，只允许一次新连接全量重试；已发送后遇到普通网络错误不会盲目重发。取消、未完成、失败结果不保存续传状态。
 - 工具 schema 和 instructions 仍随每次请求发送；优化减少历史 input 上传量，不减少模型实际上下文长度，也不保证同等比例的计费下降。DSH 若每一步改写早期历史或系统提示，会触发保守全量发送。
 - 验证：`node test/continuation.mjs` 为离线边界测试；`bun test/continuation-live.mjs` 使用合成消息验证中转站续传与实际发送字节（会产生少量 API 调用）。一次实测为 14,242 → 511 字节，第二轮正确回忆第一轮标记；真实降幅取决于历史与固定请求配置大小。
+- **缓存用量**：Responses 的 `input_tokens` 已包含 `input_tokens_details.cached_tokens`（兼容 `prompt_tokens_details.cached_tokens`）。插件上报给 DSH 时，`inputTokens` 只计未缓存的输入（`input_tokens - cached_tokens`），命中数单独放在 `cacheReadTokens`，两者互不重叠；网关明确上报的 `0` 会保留，缺失或越界的缓存计数则忽略且不扣减。`totalTokens` 沿用供应商上报的总量，不填 `cacheWriteTokens`。这只让 Desktop 准确显示网关上报的命中率，不会提高实际命中率，也不会改写历史会话的用量。离线回归见 `test/usage.mjs`。
 - Key 只在 Host 侧使用，浏览器端只拿到 `/codex-ws/state` 返回的开关状态与端点地址（不含 Key）。
